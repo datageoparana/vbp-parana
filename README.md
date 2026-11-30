@@ -2,7 +2,7 @@
 
 Dashboard interativo do Valor Bruto da Produção Agropecuária do Paraná, cobrindo o período de 2012 a 2025. Permite explorar a evolução do VBP por cadeia produtiva, regional IDR e município.
 
-**🔗 [Acessar dashboard](https://avnergomes.github.io/vbp-parana/)**
+**🔗 [Acessar dashboard](https://datageoparana.github.io/vbp-parana/)**
 
 Parte do ecossistema **[Datageo Paraná](https://datageoparana.github.io)**.
 
@@ -67,7 +67,7 @@ vbp-parana/
 
 ```bash
 # Clone
-git clone https://github.com/avnergomes/vbp-parana.git
+git clone https://github.com/datageoparana/vbp-parana.git
 cd vbp-parana/dashboard
 
 # Instalar dependências
@@ -86,4 +86,4 @@ O script `scripts/preprocess_data.py` lê os arquivos Excel anuais em `/data/`, 
 
 ## Licença
 
-Dados públicos. Dashboard desenvolvido por [Avner Gomes](https://avnergomes.github.io/portfolio/).
+Dados públicos. Dashboard em adoção pelo [IDR-Paraná](https://www.idrparana.pr.gov.br/).
