@@ -79,6 +79,24 @@
     return (window.__I18N_TEXT_MAP__ && window.__I18N_TEXT_MAP__[lang]) || null;
   }
 
+  // PT canonical of a text node. The cached original is valid only while the
+  // node still shows that original or its translation; when React rewrites the
+  // same text node (e.g. a filter label going from "Todos" to "Toledo"), the
+  // cache is stale and the current text becomes the new canonical.
+  function canonicalOf(node, trimmed, map) {
+    var o = node.__i18nOrig;
+    if (o) {
+      if (trimmed === o || trimmed === map[o]) return o;
+      // Still showing o in another language (after a language switch).
+      var all = window.__I18N_TEXT_MAP__ || {};
+      for (var l in all) {
+        if (all[l] && all[l][o] === trimmed) return o;
+      }
+    }
+    node.__i18nOrig = trimmed;
+    return trimmed;
+  }
+
   function translateOne(node) {
     var map = getMap();
     if (!map) return;
@@ -90,14 +108,13 @@
       if (!raw) continue;
       var trimmed = raw.trim();
       if (!trimmed) continue;
-      var orig = c.__i18nOrig || trimmed;
+      var orig = canonicalOf(c, trimmed, map);
       var target = map[orig] || orig;
       var lead = raw.match(/^\s*/)[0];
       var trail = raw.match(/\s*$/)[0];
       var nextValue = lead + target + trail;
       if (c.nodeValue !== nextValue) {
         c.nodeValue = nextValue;
-        if (!c.__i18nOrig) c.__i18nOrig = orig;
       }
     }
     // Translate selected attrs (placeholder, title, aria-label).
@@ -147,7 +164,7 @@
       var trimmed = raw.trim();
       if (!trimmed) continue;
       // Use cached PT canonical if we've translated this node before.
-      var orig = node.__i18nOrig || trimmed;
+      var orig = canonicalOf(node, trimmed, map);
       // Look up in target lang; fallback to PT canonical if no entry.
       var target = map[orig] || orig;
       var lead = raw.match(/^\s*/)[0];
@@ -157,7 +174,6 @@
       // translation from another lang doesn't linger).
       if (node.nodeValue !== nextValue) {
         node.nodeValue = nextValue;
-        if (!node.__i18nOrig) node.__i18nOrig = orig;
       }
     }
   }
@@ -199,14 +215,13 @@
       var trimmed = raw.trim();
       if (!trimmed) continue;
       if (inSkippedSubtree(node)) continue;
-      var orig = node.__i18nOrig || trimmed;
+      var orig = canonicalOf(node, trimmed, map);
       var target = map[orig] || orig;
       var lead = raw.match(/^\s*/)[0];
       var trail = raw.match(/\s*$/)[0];
       var nextValue = lead + target + trail;
       if (node.nodeValue !== nextValue) {
         node.nodeValue = nextValue;
-        if (!node.__i18nOrig) node.__i18nOrig = orig;
       }
     }
     // Translate placeholder / title / aria-label / alt on all elements.
