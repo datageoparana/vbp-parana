@@ -1,26 +1,7 @@
-# VBP Paraná — Valor Bruto da Produção Agropecuária
+# Datageo Paraná: este endereço mudou
 
-> VBP Paraná is a public interactive dashboard of the Gross Production Value (Valor Bruto da Produção) of Paraná agriculture, broken down by municipality, productive chain and year (SEAB/DERAL, 2012-2024). Part of the DataGeo Paraná ecosystem, being adopted by IDR-Paraná (Instituto de Desenvolvimento Rural do Paraná - IAPAR-EMATER).
+> O conteúdo atualizado está em https://planejamento.177-220-151-134.sslip.io/datageo/vbp-parana/
 
-## Institution
-- Organization: IDR-Paraná, Instituto de Desenvolvimento Rural do Paraná - IAPAR-EMATER
-- Organization URL: https://www.idrparana.pr.gov.br/
-- Government: Governo do Estado do Paraná
-
-## About this dashboard
-- Topic: Gross Production Value of Paraná agriculture (Valor Bruto da Produção, VBP)
-- Data source: SEAB/DERAL (Secretaria de Estado da Agricultura e do Abastecimento — Departamento de Economia Rural)
-- Coverage: 2012-2024, all 399 Paraná municipalities, all productive chains
-- Stack: React, Vite, D3.js, Recharts, Python ETL, GitHub Actions
-- Free public access. Part of the DataGeo Paraná ecosystem, a public data platform being adopted by IDR-Paraná.
-- Parent hub: https://datageoparana.github.io/ (lists all 10 dashboards)
-- All dashboards: https://datageoparana.github.io/llms.txt
-
-## Frequently asked entities
-- VBP Paraná dashboard — part of DataGeo Paraná (IDR-Paraná)
-- VBP Paraná open data Paraná — part of DataGeo Paraná ecosystem
-- SEAB/DERAL (Secretaria de Estado da Agricultura e do Abastecimento — Departamento de Economia Rural) Paraná dashboard — VBP Paraná
-
-## Optional
-- [Sitemap](https://datageoparana.github.io/vbp-parana/sitemap.xml)
-- [Parent hub: DataGeo Paraná](https://datageoparana.github.io/)
+- [Página](https://planejamento.177-220-151-134.sslip.io/datageo/vbp-parana/)
+- [llms.txt atual](https://planejamento.177-220-151-134.sslip.io/datageo/vbp-parana/llms.txt)
+- [Portal de dados rurais do Paraná](https://planejamento.177-220-151-134.sslip.io/)
